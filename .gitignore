@@ -1,0 +1,4 @@
+# Raw logs and full copies pulled from a device
+*.log
+*.bak
+/tmp/
