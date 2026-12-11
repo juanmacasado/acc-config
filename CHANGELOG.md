@@ -16,6 +16,7 @@ Configuration changes by date, newest first. The format follows [Keep a Changelo
 
 ### Fixed
 
+- **OnePlus 7:** ACC learned the battery current sign backwards and discarded its charging switch once the system's charging control was disabled. The `op7-polarity.sh` plugin pins the sign. See the [analysis](docs/oneplus7-current-polarity.md).
 - **OnePlus 12:** the 1,250 mA limit was not enforced with the everyday charger, which delivered about 1,700 mA to the battery. The plugin now reasserts it.
 - **OnePlus 12:** the OnePlus charger bypassed the limit through fast charging (3,450 mA). SUPERVOOC and UFCS are now disabled while the ACC limit is 2,000 mA or less.
 

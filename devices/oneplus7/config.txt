@@ -36,3 +36,5 @@ maxChargingCurrent=(1250 battery/constant_charge_current_max::1250000::5400000)
 maxChargingVoltage=()
 
 runCmdOnPause=''
+
+: op7-polarity; op7_polarity 2>/dev/null || :

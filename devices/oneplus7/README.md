@@ -21,6 +21,16 @@ While paused, `input_suspend` cuts USB input and the phone runs on battery even 
 
 Restricts ACC to `battery/constant_charge_current_max` for both the normal limit and the thermal reduction. ACC would otherwise also try controls that this firmware does not honour.
 
+## `op7-polarity.sh` plugin
+
+Pins the sign of `current_now` (negative while charging), which ACC can otherwise learn backwards during a pause. It runs on every ACC loop through this line in `config.txt`:
+
+```sh
+: op7-polarity; op7_polarity 2>/dev/null || :
+```
+
+See [the analysis](../../docs/oneplus7-current-polarity.md).
+
 ## Operational notes
 
 - **Do not use the OnePlus charger with its own cable.** The limit is not guaranteed during fast charging. See the [open issue](../../docs/oneplus7-oem-charger.md).

@@ -16,7 +16,7 @@ The charging policy aims to extend battery lifespan: keep the battery **between 
 | Limit with everyday charger | ✅ 1,180 mA peak | ✅ Verified at 5 V |
 | Limit with OnePlus charger | ✅ 1,013 mA peak, fast charging disabled | ⚠️ [Not guaranteed](docs/oneplus7-oem-charger.md) |
 | Stop at 80% | ✅ Verified | ✅ Verified |
-| Custom fix | [`op12-fcc.sh`](devices/oneplus12/plugins/op12-fcc.sh) | Not required |
+| Custom fix | [`op12-fcc.sh`](devices/oneplus12/plugins/op12-fcc.sh) | [`op7-polarity.sh`](devices/oneplus7/plugins/op7-polarity.sh) |
 
 Last reviewed: 2026-12-11.
 
@@ -45,6 +45,7 @@ The kernel controls that enforce it differ per device. See the [OnePlus 12](devi
 | [`devices/`](devices) | ACC profile, plugins and tools for each device |
 | [`docs/oneplus12-current-limit.md`](docs/oneplus12-current-limit.md) | Why the limit was not enforced, and the fix |
 | [`docs/oneplus7-oem-charger.md`](docs/oneplus7-oem-charger.md) | Open issue: fast charging on the OnePlus 7 |
+| [`docs/oneplus7-current-polarity.md`](docs/oneplus7-current-polarity.md) | Why ACC discarded a working switch, and the fix |
 | [`docs/deployment.md`](docs/deployment.md) | Deploy, verify and roll back a profile |
 | [`data/`](data) | Raw charging measurements |
 | [`scripts/`](scripts) | Device comparison and offline validation |
