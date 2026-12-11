@@ -33,7 +33,7 @@ Both devices share the same policy:
 | Thermal pause | 35 °C | `temperature`, 2nd value |
 | Resume after thermal pause | 32 °C | `temperature`, 3rd value |
 | Thermal shutdown | 45 °C | `temperature`, 4th value |
-| Low-battery shutdown | Disabled | `capacity`, 1st value (`0`) |
+| Low-battery shutdown | 5% | `capacity`, 1st value |
 | Voltage limit | Disabled | `maxChargingVoltage` (empty) |
 
 The kernel controls that enforce it differ per device. See the [OnePlus 12](devices/oneplus12/README.md) and [OnePlus 7](devices/oneplus7/README.md) notes.

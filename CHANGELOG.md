@@ -9,6 +9,10 @@ Configuration changes by date, newest first. The format follows [Keep a Changelo
 - **OnePlus 12:** `op12-fcc.sh` plugin, run on every ACC loop through a `: op12-fcc` line in `config.txt`.
 - **Repository:** profiles for both devices, documentation, measurements, and scripts for comparison and validation.
 
+### Changed
+
+- **Both devices:** low-battery shutdown enabled at 5% (previously disabled). ACC powers the phone off once per discharge, only while unplugged and at least 15 minutes after boot. Deployed to the OnePlus 12; deployment to the OnePlus 7 is pending.
+
 ### Fixed
 
 - **OnePlus 12:** the 1,250 mA limit was not enforced with the everyday charger, which delivered about 1,700 mA to the battery. The plugin now reasserts it.
