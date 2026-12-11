@@ -1,0 +1,4 @@
+# Use the battery's charge-current control for both the regular cap and cooldown.
+ls_curr_ctrl_files() {
+  printf '%s\n' 'battery/constant_charge_current_max'
+}

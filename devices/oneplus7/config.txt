@@ -1,0 +1,38 @@
+configVerCode=202505394
+
+allowIdleAbovePcap=true
+ampFactor=
+inputAmpFactor=
+tempFactor=
+battStatusWorkaround=true
+capacity=(0 101 75 80 false)
+cooldownCurrent=750
+cooldownRatio=('' '')
+currentWorkaround=true
+forceOff=false
+language=en
+offMid=true
+prioritizeBattIdleMode=true
+rebootResume=false
+warnings=off
+resetBattStats=(false false false)
+temperature=(32 35 32 45)
+tempLevel=0
+uiRefresh=0
+voltFactor=
+
+applyOnBoot=()
+
+applyOnPlug=()
+
+battStatusOverride=''
+
+chargingSwitch=(battery/input_suspend 0 1)
+
+idleApps=()
+
+maxChargingCurrent=(1250 battery/constant_charge_current_max::1250000::5400000)
+
+maxChargingVoltage=()
+
+runCmdOnPause=''
