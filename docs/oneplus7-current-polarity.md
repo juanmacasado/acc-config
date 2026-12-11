@@ -35,6 +35,8 @@ Tested on 2026-12-11 with the phone connected to a computer and the system's cha
 
 Not yet verified: behaviour after a reboot, and a natural resume at 75%.
 
+This fix alone was not enough: ACC discarded the switch again after the cable was reconnected, for a [different reason](oneplus7-input-suspend.md).
+
 ## Rollback
 
 Remove the plugin and its line from `config.txt`, then restart ACC. In a root shell:

@@ -31,6 +31,16 @@ Pins the sign of `current_now` (negative while charging), which ACC can otherwis
 
 See [the analysis](../../docs/oneplus7-current-polarity.md).
 
+## `op7-rearm.sh` plugin
+
+Restores the `input_suspend` cut when the driver drops it, for example after the cable is reconnected. It runs on every ACC loop through this line in `config.txt`:
+
+```sh
+: op7-rearm; op7_rearm 2>/dev/null || :
+```
+
+The switch is also locked with a trailing `--`, so ACC warns instead of replacing it. See [the analysis](../../docs/oneplus7-input-suspend.md).
+
 ## Operational notes
 
 - **Do not use the OnePlus charger with its own cable.** The limit is not guaranteed during fast charging. See the [open issue](../../docs/oneplus7-oem-charger.md).

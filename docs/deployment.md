@@ -8,7 +8,7 @@ Requirements: root access, ACC `v2025.5.18-6.5.1-rc26`, and USB debugging author
 > [!NOTE]
 > These steps have not been run end to end on a device. Keep the backup created below and verify the result.
 
-The examples use the OnePlus 12. For the OnePlus 7, replace `oneplus12` with `oneplus7` and deploy both of its plugins, `ctrl-files.sh` and `op7-polarity.sh`, instead of `op12-fcc.sh`.
+The examples use the OnePlus 12. For the OnePlus 7, replace `oneplus12` with `oneplus7` and deploy its three plugins, `ctrl-files.sh`, `op7-polarity.sh` and `op7-rearm.sh`, instead of `op12-fcc.sh`.
 
 ## Deploy
 

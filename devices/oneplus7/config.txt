@@ -27,7 +27,7 @@ applyOnPlug=()
 
 battStatusOverride=''
 
-chargingSwitch=(battery/input_suspend 0 1)
+chargingSwitch=(battery/input_suspend 0 1 --)
 
 idleApps=()
 
@@ -38,3 +38,5 @@ maxChargingVoltage=()
 runCmdOnPause=''
 
 : op7-polarity; op7_polarity 2>/dev/null || :
+
+: op7-rearm; op7_rearm 2>/dev/null || :
