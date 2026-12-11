@@ -1,4 +1,6 @@
 #!/system/bin/sh
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Juanma Casado
 # Log wired charging to a CSV file. Read-only; stops by itself after 24 hours.
 L=/data/adb/vr25/acc-data/logs/oneplus12-charging.csv
 B=/sys/class/power_supply/battery; U=/sys/class/power_supply/usb; V=/proc/oplus-votable

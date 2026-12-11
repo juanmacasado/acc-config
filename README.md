@@ -7,6 +7,9 @@ Version-controlled [Advanced Charging Controller (ACC)](https://github.com/seyed
 
 The charging policy aims to extend battery lifespan: keep the battery **between 75% and 80%**, limit battery current to **1,250 mA**, and reduce it further as temperature rises.
 
+> [!WARNING]
+> These profiles write to charging controls as root and are specific to the exact models, kernels and ACC version listed below. Do not apply them to other devices. Provided without warranty; use at your own risk.
+
 ## Status
 
 | | OnePlus 12 | OnePlus 7 |
@@ -71,6 +74,13 @@ To record a configuration change:
 4. Describe the change and its reason in [`CHANGELOG.md`](CHANGELOG.md), then commit.
 
 `acc-sync.sh` detects the device model and never writes to the phone. To apply a profile, follow the [deployment guide](docs/deployment.md).
+
+## Credits
+
+- [ACC](https://github.com/VR-25/acc) by VR25 and contributors, and the [community fork](https://github.com/seyedehsanhadi/acc) used here, both licensed under GPL-3.0. The profiles and plugins in this repository are written for ACC's configuration format and plugin interface. ACC itself is not distributed here.
+- The analyses draw on the published kernel sources from [LineageOS](https://github.com/LineageOS/android_kernel_oneplus_sm8150) and [OnePlus](https://github.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8650). No kernel code is included.
+
+This is an independent project, not affiliated with or endorsed by OnePlus or the ACC developers. Product names belong to their respective owners.
 
 ## License
 

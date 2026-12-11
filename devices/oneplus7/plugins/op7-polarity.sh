@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Juanma Casado
+#
 # OnePlus 7 (guacamoleb): pin the battery current sign that ACC uses to detect charging.
 #
 # On this phone current_now is negative while charging and positive while discharging. ACC learns

@@ -8,6 +8,9 @@
 # With several devices connected: ANDROID_SERIAL=<serial> scripts/acc-sync.sh diff
 #
 # Exit status: 0 in sync (or pulled), 1 differences found, 2 error.
+
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Juanma Casado
 set -euo pipefail
 
 readonly ACC_DATA=/data/adb/vr25/acc-data

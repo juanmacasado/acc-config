@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Juanma Casado
+#
 # OnePlus 12 (waffle): enforce ACC's battery current limit.
 #
 # 1) Standard charging (USB, PD/PPS): restrict_cur and the OPlus charger driver write the same
