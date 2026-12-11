@@ -1,0 +1,76 @@
+# acc-config
+
+[![Validate](https://github.com/juanmacasado/acc-config/actions/workflows/validate.yml/badge.svg)](https://github.com/juanmacasado/acc-config/actions/workflows/validate.yml)
+[![License: GPL v3+](https://img.shields.io/badge/license-GPLv3%2B-blue.svg)](LICENSE)
+
+Version-controlled [Advanced Charging Controller (ACC)](https://github.com/seyedehsanhadi/acc) profiles for the OnePlus 12 and OnePlus 7, including device-specific fixes, root-cause analyses and the measurements behind them.
+
+The charging policy aims to extend battery lifespan: keep the battery **between 75% and 80%**, limit battery current to **1,250 mA**, and reduce it further as temperature rises.
+
+## Status
+
+| | OnePlus 12 | OnePlus 7 |
+| --- | --- | --- |
+| Model | PJD110 (waffle) | GM1901 (guacamoleb) |
+| ACC version | `v2025.5.18-6.5.1-rc26` | `v2025.5.18-6.5.1-rc26` |
+| Limit with everyday charger | ✅ 1,180 mA peak | ✅ Verified at 5 V |
+| Limit with OnePlus charger | ✅ 1,013 mA peak, fast charging disabled | ⚠️ [Not guaranteed](docs/oneplus7-oem-charger.md) |
+| Stop at 80% | ✅ Verified | ✅ Verified |
+| Custom fix | [`op12-fcc.sh`](devices/oneplus12/plugins/op12-fcc.sh) | Not required |
+
+Last reviewed: 2026-12-11.
+
+## Charging policy
+
+Both devices share the same policy:
+
+| Setting | Value | `config.txt` key |
+| --- | --- | --- |
+| Stop charging | 80% | `capacity`, 4th value |
+| Resume charging | 75% | `capacity`, 3rd value |
+| Maximum battery current | 1,250 mA | `maxChargingCurrent` |
+| Reduced current when warm | 750 mA from 32 °C | `cooldownCurrent`; `temperature`, 1st value |
+| Thermal pause | 35 °C | `temperature`, 2nd value |
+| Resume after thermal pause | 32 °C | `temperature`, 3rd value |
+| Thermal shutdown | 45 °C | `temperature`, 4th value |
+| Low-battery shutdown | Disabled | `capacity`, 1st value (`0`) |
+| Voltage limit | Disabled | `maxChargingVoltage` (empty) |
+
+The kernel controls that enforce it differ per device. See the [OnePlus 12](devices/oneplus12/README.md) and [OnePlus 7](devices/oneplus7/README.md) notes.
+
+## Repository layout
+
+| Path | Contents |
+| --- | --- |
+| [`devices/`](devices) | ACC profile, plugins and tools for each device |
+| [`docs/oneplus12-current-limit.md`](docs/oneplus12-current-limit.md) | Why the limit was not enforced, and the fix |
+| [`docs/oneplus7-oem-charger.md`](docs/oneplus7-oem-charger.md) | Open issue: fast charging on the OnePlus 7 |
+| [`docs/deployment.md`](docs/deployment.md) | Deploy, verify and roll back a profile |
+| [`data/`](data) | Raw charging measurements |
+| [`scripts/`](scripts) | Device comparison and offline validation |
+| [`CHANGELOG.md`](CHANGELOG.md) | Configuration history |
+
+Stored profiles contain settings only. The manual that ACC appends to `config.txt` is stripped, so every diff is a real change.
+
+## Usage
+
+Requirements: `adb`, a rooted device with ACC installed, and USB debugging authorized.
+
+Compare the connected device with the repository:
+
+```bash
+scripts/acc-sync.sh diff
+```
+
+To record a configuration change:
+
+1. Run `scripts/acc-sync.sh pull` to copy the device state into `devices/`.
+2. Review it with `git diff`.
+3. Run `scripts/validate.sh`.
+4. Describe the change and its reason in [`CHANGELOG.md`](CHANGELOG.md), then commit.
+
+`acc-sync.sh` detects the device model and never writes to the phone. To apply a profile, follow the [deployment guide](docs/deployment.md).
+
+## License
+
+Copyright (C) 2026 Juanma Casado. Licensed under the GNU General Public License v3.0 or later. See [LICENSE](LICENSE).

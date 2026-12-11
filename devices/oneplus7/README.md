@@ -1,0 +1,29 @@
+# OnePlus 7
+
+| | |
+| --- | --- |
+| Model | GM1901 (guacamoleb) |
+| System | Infinity X, Android 17, kernel 4.14.357 |
+| ACC | `v2025.5.18-6.5.1-rc26` |
+
+## Charging controls
+
+Paths are relative to `/sys/class/power_supply/`.
+
+| Function | Control | Values |
+| --- | --- | --- |
+| Battery current limit | `battery/constant_charge_current_max` | µA (`1250000`) |
+| Pause and resume charging | `battery/input_suspend` | `0` charge, `1` pause |
+
+While paused, `input_suspend` cuts USB input and the phone runs on battery even when plugged in. The level therefore drops gradually to 75% before charging resumes.
+
+## `ctrl-files.sh` plugin
+
+Restricts ACC to `battery/constant_charge_current_max` for both the normal limit and the thermal reduction. ACC would otherwise also try controls that this firmware does not honour.
+
+## Operational notes
+
+- **Do not use the OnePlus charger with its own cable.** The limit is not guaranteed during fast charging. See the [open issue](../../docs/oneplus7-oem-charger.md).
+- **The limit took about 28 seconds to apply** after plugging in, measured on one connection.
+- **The system's own charging control is also enabled, with an 80% limit.** It uses `mmi_charging_enable`, a different switch from ACC's.
+- The OnePlus 12 plugin is not compatible: this kernel does not expose `/proc/oplus-votable`.

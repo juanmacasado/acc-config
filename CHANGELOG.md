@@ -1,0 +1,27 @@
+# Changelog
+
+Configuration changes by date, newest first. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+## 2026-12-11
+
+### Added
+
+- **OnePlus 12:** `op12-fcc.sh` plugin, run on every ACC loop through a `: op12-fcc` line in `config.txt`.
+- **Repository:** profiles for both devices, documentation, measurements, and scripts for comparison and validation.
+
+### Fixed
+
+- **OnePlus 12:** the 1,250 mA limit was not enforced with the everyday charger, which delivered about 1,700 mA to the battery. The plugin now reasserts it.
+- **OnePlus 12:** the OnePlus charger bypassed the limit through fast charging (3,450 mA). SUPERVOOC and UFCS are now disabled while the ACC limit is 2,000 mA or less.
+
+### Removed
+
+- **OnePlus 12:** the `.restrict-nobind` marker, which ACC had created after concluding that `restrict_cur` had no effect.
+
+### Decisions
+
+- **The limit stays at 1,250 mA** rather than 1,500 mA. The higher value would still need the plugin. It is also the SUPERVOOC minimum, so allowing fast charging would defeat the 750 mA thermal reduction.
+
+### Known issues
+
+- **OnePlus 7:** the OnePlus charger stopped supplying power 17 seconds into fast charging. See the [incident report](docs/oneplus7-oem-charger.md).
