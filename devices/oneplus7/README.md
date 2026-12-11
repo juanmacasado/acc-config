@@ -25,6 +25,6 @@ Restricts ACC to `battery/constant_charge_current_max` for both the normal limit
 
 - **Do not use the OnePlus charger with its own cable.** The limit is not guaranteed during fast charging. See the [open issue](../../docs/oneplus7-oem-charger.md).
 - **The limit took about 28 seconds to apply** after plugging in, measured on one connection.
-- **The system's own charging control is also enabled, with an 80% limit.** It uses `mmi_charging_enable`, a different switch from ACC's, and can act first: after a reboot at 79% it held charging off while ACC had not paused. Its resume level is managed separately, so charging may restart before the battery drops to 75%.
-- **ACC applies the current limit once charging is active.** While charging is held off, `constant_charge_current_max` can still read its default of `5400000`.
+- **Keep the system's own charging control disabled.** It uses `mmi_charging_enable`, a different switch from ACC's, and can stop or resume charging on its own terms. This is a system setting (`charging_control_enabled`), so it is not part of `config.txt` and `acc-sync.sh` does not check it.
+- **ACC applies the current limit once charging is active.** While charging is held off, `constant_charge_current_max` can still read its default of `5400000`. When charging resumed on 2026-12-11, the limit was in place about 15 seconds later.
 - The OnePlus 12 plugin is not compatible: this kernel does not expose `/proc/oplus-votable`.

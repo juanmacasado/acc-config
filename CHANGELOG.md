@@ -12,6 +12,7 @@ Configuration changes by date, newest first. The format follows [Keep a Changelo
 ### Changed
 
 - **Both devices:** low-battery shutdown enabled at 5% (previously disabled). ACC powers the phone off once per discharge, only while unplugged and at least 15 minutes after boot. Deployed to both devices.
+- **OnePlus 7:** the system's own charging control (80% limit) is now disabled, leaving ACC as the only controller. It had been holding charging off at 79% before ACC paused, which could prevent the 75–80% cycle.
 
 ### Fixed
 
@@ -29,4 +30,3 @@ Configuration changes by date, newest first. The format follows [Keep a Changelo
 ### Known issues
 
 - **OnePlus 7:** the OnePlus charger stopped supplying power 17 seconds into fast charging. See the [incident report](docs/oneplus7-oem-charger.md).
-- **OnePlus 7:** the system's own charging control can stop charging before ACC does. See the [device notes](devices/oneplus7/README.md#operational-notes).
