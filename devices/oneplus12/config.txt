@@ -1,0 +1,38 @@
+configVerCode=202505394
+
+allowIdleAbovePcap=true
+ampFactor=
+inputAmpFactor=
+tempFactor=
+battStatusWorkaround=false
+capacity=(0 101 75 80 false)
+cooldownCurrent=750
+cooldownRatio=('' '')
+currentWorkaround=true
+forceOff=false
+language=en
+offMid=true
+prioritizeBattIdleMode=true
+rebootResume=false
+warnings=off
+resetBattStats=(false false false)
+temperature=(32 35 32 45)
+tempLevel=0
+uiRefresh=0
+voltFactor=
+
+applyOnBoot=()
+
+applyOnPlug=(/sys/class/qcom-battery/restrict_chg::1::0)
+
+battStatusOverride=''
+
+chargingSwitch=(/sys/devices/virtual/oplus_chg/battery/mmi_charging_enable 1 0)
+
+idleApps=()
+
+maxChargingCurrent=(1250 /sys/class/qcom-battery/restrict_cur::1250000::1000000 usb/input_current_limit::1250000::2000000)
+
+maxChargingVoltage=()
+
+runCmdOnPause=''
