@@ -21,7 +21,7 @@ remote() { printf '%s\n' "$1" | adb shell su; }
 # Drop comments (ACC appends its manual to config.txt) and redundant blank lines,
 # so that a difference is always a change in behaviour.
 normalize() {
-  sed -e 's/\r$//' -e '/^#/d' -e 's/[[:space:]]*$//' | cat -s | sed -e '/./,$!d'
+  sed -e 's/\r$//' -e '/^#/d' -e 's/[[:space:]]*$//' | cat -s | sed -e '/./,$!d' -e '${/^$/d}'
 }
 
 cmd=${1:-}
