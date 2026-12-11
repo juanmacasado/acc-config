@@ -36,3 +36,5 @@ maxChargingCurrent=(1250 /sys/class/qcom-battery/restrict_cur::1250000::1000000 
 maxChargingVoltage=()
 
 runCmdOnPause=''
+
+: op12-fcc; op12_fcc 2>/dev/null || :
