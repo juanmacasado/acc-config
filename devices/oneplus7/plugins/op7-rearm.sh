@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Copyright (C) 2026 Juanma Casado
+# Copyright (C) 2026 juanmacasado
 #
 # OnePlus 7 (guacamoleb): restore an input_suspend cut that the kernel dropped.
 #

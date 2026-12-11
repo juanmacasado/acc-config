@@ -85,4 +85,4 @@ This is an independent project, not affiliated with or endorsed by OnePlus or th
 
 ## License
 
-Copyright (C) 2026 Juanma Casado. Licensed under the GNU General Public License v3.0 or later. See [LICENSE](LICENSE).
+Copyright (C) 2026 juanmacasado. Licensed under the GNU General Public License v3.0 or later. See [LICENSE](LICENSE).

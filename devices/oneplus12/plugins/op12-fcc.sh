@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Copyright (C) 2026 Juanma Casado
+# Copyright (C) 2026 juanmacasado
 #
 # OnePlus 12 (waffle): enforce ACC's battery current limit.
 #

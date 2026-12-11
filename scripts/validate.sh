@@ -2,7 +2,7 @@
 # Offline checks for the stored configuration. Run before committing; CI runs it too.
 
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Copyright (C) 2026 Juanma Casado
+# Copyright (C) 2026 juanmacasado
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
