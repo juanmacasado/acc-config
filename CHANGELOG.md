@@ -2,6 +2,12 @@
 
 Configuration changes by date, newest first. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## 2026-12-12
+
+### Fixed
+
+- **OnePlus 7:** on a USB-PD charger the 80% cut did not hold and the phone charged to 97% overnight. The driver kept reopening the input every 30 seconds or so. The charging switch now also sets `mmi_charging_enable`, which stops it. See the [analysis](docs/oneplus7-usb-pd.md).
+
 ## 2026-12-11
 
 ### Added

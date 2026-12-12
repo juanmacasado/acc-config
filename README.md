@@ -18,10 +18,10 @@ The charging policy aims to extend battery lifespan: keep the battery **between 
 | ACC version | `v2025.5.18-6.5.1-rc26` | `v2025.5.18-6.5.1-rc26` |
 | Limit with everyday charger | ✅ 1,180 mA peak | ✅ Verified at 5 V |
 | Limit with OnePlus charger | ✅ 1,013 mA peak, fast charging disabled | ⚠️ [Not guaranteed](docs/oneplus7-oem-charger.md) |
-| Stop at 80% | ✅ Verified | ✅ Verified |
-| Custom fix | [`op12-fcc.sh`](devices/oneplus12/plugins/op12-fcc.sh) | [`op7-polarity.sh`](devices/oneplus7/plugins/op7-polarity.sh), [`op7-rearm.sh`](devices/oneplus7/plugins/op7-rearm.sh) |
+| Stop at 80% | ✅ Verified | ✅ Verified, including on a [USB-PD charger](docs/oneplus7-usb-pd.md) |
+| Custom fix | [`op12-fcc.sh`](devices/oneplus12/plugins/op12-fcc.sh) | [`op7-polarity.sh`](devices/oneplus7/plugins/op7-polarity.sh), [`op7-rearm.sh`](devices/oneplus7/plugins/op7-rearm.sh), `mmi_charging_enable` in the switch |
 
-Last reviewed: 2026-12-11.
+Last reviewed: 2026-12-12.
 
 ## Charging policy
 
@@ -50,6 +50,7 @@ The kernel controls that enforce it differ per device. See the [OnePlus 12](devi
 | [`docs/oneplus7-oem-charger.md`](docs/oneplus7-oem-charger.md) | Open issue: fast charging on the OnePlus 7 |
 | [`docs/oneplus7-current-polarity.md`](docs/oneplus7-current-polarity.md) | Why ACC discarded a working switch, and the fix |
 | [`docs/oneplus7-input-suspend.md`](docs/oneplus7-input-suspend.md) | Why charging restarted after reconnecting the cable, and the fix |
+| [`docs/oneplus7-usb-pd.md`](docs/oneplus7-usb-pd.md) | Why the 80% cut did not hold on a USB-PD charger, and the fix |
 | [`docs/deployment.md`](docs/deployment.md) | Deploy, verify and roll back a profile |
 | [`data/`](data) | Raw charging measurements |
 | [`scripts/`](scripts) | Device comparison and offline validation |

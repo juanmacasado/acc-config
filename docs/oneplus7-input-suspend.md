@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Status | Fixed on 2026-12-11; not yet tested with a physical reconnection |
+| Status | Fixed on 2026-12-11; physical reconnection verified on 2026-12-12 |
 | Affected | OnePlus 7, ACC `v2025.5.18-6.5.1-rc26` |
 | Fix | [`op7-rearm.sh`](../devices/oneplus7/plugins/op7-rearm.sh) and a locked charging switch |
 
@@ -35,9 +35,11 @@ Tested on 2026-12-11. Toggling `mmi_charging_enable` runs the same driver path w
 | Current limit | 1,245 mA peak |
 | Stop at 80% | Input cut on reaching 80% and held |
 
-Not yet verified: a physical reconnection, behaviour after a reboot, and a natural resume at 75%.
+Not yet verified: behaviour after a reboot, and a natural resume at 75%.
 
-After reconnecting the cable while paused, the phone can charge for a few seconds until the next ACC loop. This is expected.
+On a USB-PD charger the driver reopens the input repeatedly, not only on reconnection, so this plugin alone is not enough. Since 2026-12-12 the switch also includes `mmi_charging_enable`; see [the USB-PD analysis](oneplus7-usb-pd.md).
+
+After reconnecting the cable while paused, the phone can charge for a few seconds until ACC next checks the switch. This is expected.
 
 ## Rollback
 
@@ -48,5 +50,6 @@ A=/data/adb/vr25/acc-data
 rm -f "$A/plugins/op7-rearm.sh"
 sed -i '/^: op7-rearm;/d' "$A/config.txt"
 /dev/acc -s "s=battery/input_suspend 0 1"
+echo 1 > /sys/class/oplus_chg/battery/mmi_charging_enable
 /dev/acc -D restart
 ```
