@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Model | PJD110 (waffle) |
+| Model | PJD110 (`waffle`) |
 | System | YAAP 17, kernel 6.1.192 |
 | Root | KernelSU Next |
 | ACC | `v2025.5.18-6.5.1-rc26` |

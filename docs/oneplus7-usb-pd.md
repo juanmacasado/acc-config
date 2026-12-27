@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Status | Fixed on 2026-12-12 |
+| Status | Fixed on 2026-12-12. Since 2026-12-24 the switch is [only `mmi_charging_enable`](../devices/oneplus7/README.md#charging-switch) |
 | Affected | OnePlus 7, ACC `v2025.5.18-6.5.1-rc26`, USB Power Delivery chargers |
 | Fix | `mmi_charging_enable` added to the locked charging switch |
 

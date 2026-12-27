@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Status | Fixed on 2026-12-11; physical reconnection verified on 2026-12-12 |
+| Status | Fixed on 2026-12-11; physical reconnection verified on 2026-12-12. No longer applies since 2026-12-24, when `input_suspend` [left the switch](../devices/oneplus7/README.md#charging-switch) |
 | Affected | OnePlus 7, ACC `v2025.5.18-6.5.1-rc26` |
 | Fix | [`op7-rearm.sh`](../devices/oneplus7/plugins/op7-rearm.sh) and a locked charging switch |
 

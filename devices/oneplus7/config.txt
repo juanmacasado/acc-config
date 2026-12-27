@@ -27,7 +27,7 @@ applyOnPlug=()
 
 battStatusOverride=''
 
-chargingSwitch=(battery/input_suspend 0 1 /sys/class/oplus_chg/battery/mmi_charging_enable 1 0 --)
+chargingSwitch=(/sys/devices/virtual/oplus_chg/battery/mmi_charging_enable 1 0 --)
 
 idleApps=()
 

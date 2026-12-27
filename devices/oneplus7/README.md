@@ -2,8 +2,8 @@
 
 | | |
 | --- | --- |
-| Model | GM1901 (guacamoleb) |
-| System | Infinity X, Android 17, kernel 4.14.357 |
+| Model | GM1901 (`guacamoleb`) |
+| System | Infinity-X 4.3, Android 17, Linux 7.3 ([Neptune kernel](https://github.com/juanmacasado/Neptune_kernel_sm8150_oneplus)). The analyses of 11 and 12 December used the ROM kernel, 4.14.357 |
 | ACC | `v2025.5.18-6.5.1-rc26` |
 
 ## Charging controls
@@ -13,10 +13,9 @@ Paths are relative to `/sys/class/power_supply/` unless absolute.
 | Function | Control | Values |
 | --- | --- | --- |
 | Battery current limit | `battery/constant_charge_current_max` | µA (`1250000`) |
-| Pause and resume charging | `battery/input_suspend` | `0` charge, `1` pause |
-| Driver charging enable, paired with `input_suspend` | `/sys/class/oplus_chg/battery/mmi_charging_enable` | `1` charge, `0` pause |
+| Pause and resume charging | `/sys/class/oplus_chg/battery/mmi_charging_enable` | `1` charge, `0` pause |
 
-While paused, `input_suspend` cuts USB input and the phone runs on battery even when plugged in. The level therefore drops gradually to 75% before charging resumes.
+While paused, the phone runs from the cable and the battery is left alone, so the level stays close to 80%. Charging resumes if it falls to 75%.
 
 ## `ctrl-files.sh` plugin
 
@@ -34,7 +33,7 @@ See [the analysis](../../docs/oneplus7-current-polarity.md).
 
 ## `op7-rearm.sh` plugin
 
-Restores the `input_suspend` cut when the driver drops it, for example after the cable is reconnected. It runs on every ACC loop through this line in `config.txt`:
+Restores the `input_suspend` cut when the driver drops it, for example after the cable is reconnected. It has no effect with the current switch and is kept for a rollback. It runs on every ACC loop through this line in `config.txt`:
 
 ```sh
 : op7-rearm; op7_rearm 2>/dev/null || :
@@ -45,10 +44,12 @@ The switch is also locked with a trailing `--`, so ACC warns instead of replacin
 ## Charging switch
 
 ```sh
-chargingSwitch=(battery/input_suspend 0 1 /sys/class/oplus_chg/battery/mmi_charging_enable 1 0 --)
+chargingSwitch=(/sys/devices/virtual/oplus_chg/battery/mmi_charging_enable 1 0 --)
 ```
 
-`input_suspend` alone does not hold the pause on a USB-PD charger, because the driver keeps reopening the input. `mmi_charging_enable=0` stops it. The kernel resets that node to `1` on unplug, and ACC sets it back to `0` at its next check. See [the USB-PD analysis](../../docs/oneplus7-usb-pd.md).
+The path is the same node as `/sys/class/oplus_chg/battery/mmi_charging_enable`. The kernel resets it to `1` on unplug, and ACC sets it back to `0` at its next check.
+
+Until 2026-12-24 the switch also used `input_suspend`, which cuts the cable: the battery lost about 330 mA while the phone was plugged in. Alone, it did not even hold the pause on a USB-PD charger. See [the USB-PD analysis](../../docs/oneplus7-usb-pd.md). With the new switch, pause and resume were checked at 81%, with 0 mA in the battery. A full night has not been recorded.
 
 ## Operational notes
 

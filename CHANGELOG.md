@@ -2,6 +2,18 @@
 
 Configuration changes by date, newest first. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## 2026-12-27
+
+### Changed
+
+- **Repository:** same device names, license notes and links as the other projects. The profile of the OnePlus 7 is up to date with the phone again.
+
+## 2026-12-24
+
+### Changed
+
+- **OnePlus 7:** the charging switch is now only `mmi_charging_enable`. While paused, the phone runs from the cable and the battery stays at 80%. With `input_suspend` the cable was cut and the battery slowly discharged. See the [device notes](devices/oneplus7/README.md#charging-switch).
+
 ## 2026-12-12
 
 ### Fixed

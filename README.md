@@ -1,9 +1,9 @@
 # acc-config
 
 [![Validate](https://github.com/juanmacasado/acc-config/actions/workflows/validate.yml/badge.svg)](https://github.com/juanmacasado/acc-config/actions/workflows/validate.yml)
-[![License: GPL v3+](https://img.shields.io/badge/license-GPLv3%2B-blue.svg)](LICENSE)
+[![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg)](LICENSE)
 
-Version-controlled [Advanced Charging Controller (ACC)](https://github.com/seyedehsanhadi/acc) profiles for the OnePlus 12 and OnePlus 7, including device-specific fixes, root-cause analyses and the measurements behind them.
+Version-controlled [Advanced Charging Controller (ACC)](https://github.com/seyedehsanhadi/acc) profiles for the **OnePlus 7 (`guacamoleb`)** and the **OnePlus 12 (`waffle`)**, including device-specific fixes, root-cause analyses and the measurements behind them.
 
 The charging policy aims to extend battery lifespan: keep the battery **between 75% and 80%**, limit battery current to **1,250 mA**, and reduce it further as temperature rises.
 
@@ -14,14 +14,14 @@ The charging policy aims to extend battery lifespan: keep the battery **between 
 
 | | OnePlus 12 | OnePlus 7 |
 | --- | --- | --- |
-| Model | PJD110 (waffle) | GM1901 (guacamoleb) |
+| Model | PJD110 (`waffle`) | GM1901 (`guacamoleb`) |
 | ACC version | `v2025.5.18-6.5.1-rc26` | `v2025.5.18-6.5.1-rc26` |
 | Limit with everyday charger | ✅ 1,180 mA peak | ✅ Verified at 5 V |
 | Limit with OnePlus charger | ✅ 1,013 mA peak, fast charging disabled | ⚠️ [Not guaranteed](docs/oneplus7-oem-charger.md) |
 | Stop at 80% | ✅ Verified | ✅ Verified, including on a [USB-PD charger](docs/oneplus7-usb-pd.md) |
-| Custom fix | [`op12-fcc.sh`](devices/oneplus12/plugins/op12-fcc.sh) | [`op7-polarity.sh`](devices/oneplus7/plugins/op7-polarity.sh), [`op7-rearm.sh`](devices/oneplus7/plugins/op7-rearm.sh), `mmi_charging_enable` in the switch |
+| Custom fix | [`op12-fcc.sh`](devices/oneplus12/plugins/op12-fcc.sh) | [`op7-polarity.sh`](devices/oneplus7/plugins/op7-polarity.sh), `mmi_charging_enable` as the [switch](devices/oneplus7/README.md#charging-switch) |
 
-Last reviewed: 2026-12-12.
+Last reviewed: 2026-12-27.
 
 ## Charging policy
 
@@ -76,6 +76,11 @@ To record a configuration change:
 4. Describe the change and its reason in [`CHANGELOG.md`](CHANGELOG.md), then commit.
 
 `acc-sync.sh` detects the device model and never writes to the phone. To apply a profile, follow the [deployment guide](docs/deployment.md).
+
+## Related projects
+
+- [Neptune kernel for the OnePlus 7, on Infinity-X](https://github.com/juanmacasado/Neptune_kernel_sm8150_oneplus): Linux 7.3 for this phone.
+- [OnePlus 7 Wide AMOLED Gamut](https://github.com/juanmacasado/OnePlus7-Wide-AMOLED-Gamut): a KernelSU / Magisk module that adds the native gamut of the panel to the color profiles of LineageOS-based ROMs.
 
 ## Credits
 
