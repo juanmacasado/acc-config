@@ -7,6 +7,7 @@ Configuration changes by date, newest first. The format follows [Keep a Changelo
 ### Changed
 
 - **Repository:** same device names, license notes and links as the other projects. The profile of the OnePlus 7 is up to date with the phone again.
+- **Both devices:** every setting and plugin compared with the phones. They match, and ACC is still `v2025.5.18-6.5.1-rc26`.
 
 ## 2026-12-24
 

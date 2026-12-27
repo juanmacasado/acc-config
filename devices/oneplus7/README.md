@@ -49,12 +49,12 @@ chargingSwitch=(/sys/devices/virtual/oplus_chg/battery/mmi_charging_enable 1 0 -
 
 The path is the same node as `/sys/class/oplus_chg/battery/mmi_charging_enable`. The kernel resets it to `1` on unplug, and ACC sets it back to `0` at its next check.
 
-Until 2026-12-24 the switch also used `input_suspend`, which cuts the cable: the battery lost about 330 mA while the phone was plugged in. Alone, it did not even hold the pause on a USB-PD charger. See [the USB-PD analysis](../../docs/oneplus7-usb-pd.md). With the new switch, pause and resume were checked at 81%, with 0 mA in the battery. A full night has not been recorded.
+Until 2026-12-24 the switch also used `input_suspend`, which cuts the cable: the battery lost about 330 mA while the phone was plugged in. Alone, it did not even hold the pause on a USB-PD charger. See [the USB-PD analysis](../../docs/oneplus7-usb-pd.md). With the new switch, pause and resume were checked at 81% on 2026-12-24. On 2026-12-27 it was holding 80% on a computer port, with 0 mA in the battery. A full night has not been recorded.
 
 ## Operational notes
 
 - **Do not use the OnePlus charger with its own cable.** The limit is not guaranteed during fast charging. See the [open issue](../../docs/oneplus7-oem-charger.md).
 - **The limit took about 28 seconds to apply** after plugging in, measured on one connection.
 - **Keep the system's own charging control disabled.** It writes `mmi_charging_enable`, which ACC now also uses, so the two would fight over the same node. This is a system setting (`charging_control_enabled`), so it is not part of `config.txt` and `acc-sync.sh` does not check it.
-- **ACC applies the current limit once charging is active.** While charging is held off, `constant_charge_current_max` can still read its default of `5400000`. When charging resumed on 2026-12-11, the limit was in place about 15 seconds later.
+- **ACC applies the current limit once charging is active.** While charging is held off, `constant_charge_current_max` can still read its default: `5400000` on the ROM kernel, `3000000` on Linux 7.3. When charging resumed on 2026-12-11, the limit was in place about 15 seconds later.
 - The OnePlus 12 plugin is not compatible: this kernel does not expose `/proc/oplus-votable`.
