@@ -80,7 +80,7 @@ To record a configuration change:
 ## Related projects
 
 - [Neptune kernel for the OnePlus 7, on Infinity-X](https://github.com/juanmacasado/Neptune_kernel_sm8150_oneplus): Linux 7.3 for this phone.
-- [OnePlus 7 Wide AMOLED Gamut](https://github.com/juanmacasado/OnePlus7-Wide-AMOLED-Gamut): a KernelSU / Magisk module that adds the native gamut of the panel to the color profiles of LineageOS-based ROMs.
+- [OnePlus 7 Wide AMOLED Gamut](https://github.com/juanmacasado/OnePlus-7-Wide-AMOLED-Gamut): a KernelSU / Magisk module that adds the native gamut of the panel to the color profiles of LineageOS-based ROMs.
 
 ## Credits
 
